@@ -45,14 +45,22 @@ function doPost(request) {
       return answer({ ok: false, error: 'The number of seats must be a whole number of 1 or more.' });
     }
 
-    rsvpTab().appendRow([
-      new Date(),
-      text(sent.concert),
-      text(sent.firstName),
-      text(sent.lastName),
-      text(sent.email),
-      seats,
-    ]);
+    // Only one RSVP is written at a time. If two people send at the same
+    // moment, the second waits its turn, so no row can overwrite another.
+    const turn = LockService.getScriptLock();
+    turn.waitLock(20000);
+    try {
+      rsvpTab().appendRow([
+        new Date(),
+        text(sent.concert),
+        text(sent.firstName),
+        text(sent.lastName),
+        text(sent.email),
+        seats,
+      ]);
+    } finally {
+      turn.releaseLock();
+    }
     return answer({ ok: true });
   } catch (problem) {
     console.error(problem);
