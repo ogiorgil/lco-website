@@ -32,8 +32,9 @@ h1, h2, h3 {
   font-weight: 400;
   letter-spacing: -0.02em;
 }
-h1 { font-size: 68px; line-height: 72px; }
-h2 { font-size: 37px; line-height: 42px; }
+h1, .large-heading { font-size: 68px; line-height: 72px; }
+h2 { font-size: 47px; line-height: 52px; }
+h3 { font-size: 26px; line-height: 29px; }
 
 
 /* ---------- Top of every page: orchestra name and menu ---------- */
@@ -75,7 +76,75 @@ h2 { font-size: 37px; line-height: 42px; }
   column-gap: 11px;
 }
 .narrow-text { max-width: 434px; }
-.narrow-text h1 { margin-bottom: 32px; }
+.narrow-text h1, .narrow-text h2 { margin-bottom: 32px; }
+
+
+/* ---------- Home page: large photo with the headline on top of it ---------- */
+
+.hero { padding: 0 var(--edge) 58px; background: var(--white); }
+.hero-photo { position: relative; }
+.hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1325 / 713;
+  object-fit: cover;
+}
+.hero h1 {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 16.3%;
+  color: var(--white);
+  font-size: 47px;
+  line-height: 52px;
+  text-align: center;
+}
+
+
+/* ---------- Home page: upcoming concerts ---------- */
+
+.concerts { padding-bottom: 95px; text-align: center; }
+.concerts h2 { line-height: 71px; margin-bottom: 39px; }
+.concert-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.concert img { display: block; width: 75%; height: auto; margin: 0 auto 26px; }
+.concert h3 { margin-bottom: 17px; }
+.concert p:last-child { margin-bottom: 0; }
+.concert .button { margin-top: 2px; }
+
+
+/* ---------- A photo on the left with text on the right ---------- */
+
+.photo-and-text {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 11px;
+  padding: 40px var(--edge) 39px;
+  background: var(--white);
+}
+.photo-and-text img {
+  grid-column: 1;
+  grid-row: 1;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 657 / 796;
+  object-fit: cover;
+}
+.photo-and-text div { grid-column: 2; padding: 118px 8.5% 0 17%; }
+.photo-and-text h2 { margin-bottom: 51px; }
+.photo-and-text .button { margin-top: 74px; }
+
+
+/* ---------- The contact form's part of a page ---------- */
+
+.contact { padding-top: 118px; padding-bottom: 131px; }
 
 
 /* ---------- Buttons ---------- */
@@ -92,6 +161,8 @@ h2 { font-size: 37px; line-height: 42px; }
   cursor: pointer;
 }
 .button:disabled { opacity: 0.6; cursor: default; }
+.button-small { padding: 17px 28px; font-size: 14px; line-height: 16px; }
+.button-large { min-width: 267px; padding: 25px 32px 26px; color: var(--white); text-align: center; }
 .button-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
 
 
@@ -104,7 +175,8 @@ h2 { font-size: 37px; line-height: 42px; }
 .form-field .hint { font-size: 14px; opacity: 0.7; margin: 4px 0 13px; }
 .side-by-side { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
 
-input {
+input, textarea {
+  display: block;
   width: 100%;
   height: 42px;
   padding: 8px 15px;
@@ -114,23 +186,24 @@ input {
   color: var(--black);
   font: 16px/24px var(--sans);
 }
+textarea { height: 100px; resize: vertical; }
 input::placeholder { color: var(--black); opacity: 0.5; }
-input:focus-visible, .button:focus-visible, a:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
+input:focus-visible, textarea:focus-visible, .button:focus-visible, a:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
 
 /* A box that only spam robots can see and fill in. People never notice it. */
 .not-for-people { position: absolute; left: -9999px; }
 
-/* Shown in place of the form once an RSVP has been saved. */
+/* Shown in place of a form once what the visitor sent has been saved. */
 .form-thanks {
   padding: 28px 30px;
   border: 1px solid var(--black);
   border-radius: 24px;
   outline: none;
 }
-.form-thanks h2 { margin-bottom: 12px; }
+.form-thanks h2 { margin-bottom: 12px; font-size: 37px; line-height: 42px; }
 .form-thanks p { margin: 0; }
 
-/* Shown under the form when an RSVP could not be saved. */
+/* Shown under a form when what the visitor sent could not be saved. */
 .form-problem {
   margin: 16px 0 0;
   padding: 12px 16px;
@@ -155,6 +228,7 @@ input:focus-visible, .button:focus-visible, a:focus-visible { outline: 2px solid
   padding: 79px var(--edge) 162px;
   background: var(--white);
 }
+.site-footer h2 { font-size: 37px; line-height: 42px; }
 .site-footer p { margin: 0; font-size: 23px; line-height: 34px; }
 .site-footer p a { text-decoration: none; }
 .site-footer .icon-link { grid-column: 2; justify-self: end; }
@@ -165,8 +239,10 @@ input:focus-visible, .button:focus-visible, a:focus-visible { outline: 2px solid
 @media (max-width: 767px) {
   :root { --edge: 6vw; }
 
-  h1 { font-size: 46px; line-height: 49px; }
-  h2 { font-size: 28px; line-height: 32px; }
+  h1, .large-heading { font-size: 46px; line-height: 49px; }
+  h2 { font-size: 34px; line-height: 38px; }
+  h3 { font-size: 22px; line-height: 25px; }
+  .site-footer h2, .form-thanks h2 { font-size: 28px; line-height: 32px; }
 
   .site-header { height: 77px; }
   .site-title { font-size: 16px; line-height: 19px; position: relative; z-index: 2; }
@@ -219,6 +295,24 @@ input:focus-visible, .button:focus-visible, a:focus-visible { outline: 2px solid
   .two-columns { grid-template-columns: 1fr; row-gap: 37px; }
   .narrow-text { max-width: none; }
   .narrow-text p:last-child { margin-bottom: 0; }
+
+  .hero { padding: 0 4vw 15px; }
+  .hero img { aspect-ratio: 359 / 453; }
+  .hero h1 { left: 0; right: 0; top: 27px; bottom: auto; font-size: 34px; line-height: 38px; }
+
+  .concerts { padding: 56px 4vw 55px; }
+  .concerts h2 { line-height: 51px; margin-bottom: 40px; }
+  .concert-list { grid-template-columns: 1fr; }
+  .concert img { margin-bottom: 21px; }
+  .concert h3 { margin-bottom: 14px; }
+
+  .photo-and-text { grid-template-columns: 1fr; padding: 70px var(--edge) 35px; }
+  .photo-and-text div { grid-column: 1; padding: 0; }
+  .photo-and-text img { grid-row: 2; margin-top: 46px; aspect-ratio: 343 / 479; }
+  .photo-and-text h2 { margin-bottom: 11px; }
+  .photo-and-text .button { display: block; margin-top: 44px; padding: 21px 32px; }
+
+  .contact { padding-top: 70px; padding-bottom: 67px; row-gap: 22px; }
 
   .button-row { flex-direction: column; align-items: flex-start; gap: 15px; margin-top: 31px; }
 

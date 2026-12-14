@@ -26,8 +26,8 @@
      you made yourself: press Advanced, then "Go to ...".
   6. Copy the "Web app URL". It ends in /exec. Opening it in a browser should
      show "The RSVP receiver is working."
-  7. Paste that address into rsvp.js on the website, on the line that starts
-     with "const RSVP_ADDRESS".
+  7. Paste that address into forms.js on the website, on the line that starts
+     with "rsvp:".
 
   CHANGING THIS SCRIPT LATER
   After editing it here, press Deploy > Manage deployments, then the pencil,

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>January 24 RSVP — Leonore Chamber Orchestra</title>
+  <meta name="description" content="RSVP for the Leonore Chamber Orchestra's concert on January 24, 2027 in Kane Hall, Room 130.">
+  <!-- TRIAL ONLY: asks search engines not to list this page. Remove this line when the site goes live. -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&family=Libre+Baskerville&display=swap">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+  <!-- TOP OF THE PAGE: the same on every page -->
+  <header class="site-header">
+    <a class="site-title" href="index.html">Leonore Chamber Orchestra</a>
+    <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    <nav class="site-menu">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="donate.html">Donate</a>
+      <a href="musicians.html">Musicians</a>
+      <a href="auditions.html">Auditions</a>
+      <a href="contact.html">Contact</a>
+      <a class="icon-link" href="https://www.instagram.com/leonorechamberorchestra/" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <main class="section section-blue two-columns">
+
+    <!-- ABOUT THE CONCERT: change this text for each concert -->
+    <div class="narrow-text">
+      <h1>RSVP for the concert</h1>
+      <p>
+        <strong>Brahms &amp; Mendelssohn</strong><br>
+        January 24, 2027 · 4:30 PM<br>
+        Kane Hall, Room 130
+      </p>
+      <p>Pay what you wish. Suggested contribution: $20 per person. Students attend free. Any amount, including $0, is welcome.</p>
+      <p>Please RSVP to help us plan for the concert.</p>
+      <p>
+        <strong>Program</strong><br>
+        Brahms — Variations on a Theme by Haydn<br>
+        Mendelssohn — Symphony No. 4 in A major, “Italian”
+      </p>
+    </div>
+
+    <div>
+
+      <!-- THE RSVP FORM -->
+      <form class="rsvp-form" data-sheet="rsvp">
+
+        <!-- CONCERT NAME: the RSVPs go into the tab with this exact name in the Google Sheet.
+             For a new concert, change it here and add a tab with the same name to the sheet. -->
+        <input type="hidden" name="concert" value="January 24, 2027">
+
+        <fieldset class="form-field">
+          <legend>Name</legend>
+          <div class="side-by-side">
+            <div>
+              <label class="small-label" for="first-name">First Name</label>
+              <input id="first-name" name="firstName" type="text" autocomplete="given-name">
+            </div>
+            <div>
+              <label class="small-label" for="last-name">Last Name</label>
+              <input id="last-name" name="lastName" type="text" autocomplete="family-name">
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email">
+        </div>
+
+        <div class="form-field">
+          <label for="seats">Number of seats <span class="note">(required)</span></label>
+          <p class="hint" id="seats-hint">Include yourself. Enter a whole number of 1 or more.</p>
+          <input id="seats" name="seats" type="number" min="1" step="1" inputmode="numeric" placeholder="1" aria-describedby="seats-hint" required>
+        </div>
+
+        <p class="not-for-people" aria-hidden="true">
+          <label>Leave this box empty <input name="extra" type="text" tabindex="-1" autocomplete="off"></label>
+        </p>
+
+        <button class="button" type="submit">Send RSVP</button>
+
+        <p class="form-problem" role="alert" hidden>
+          Sorry, your RSVP could not be sent. Please try again in a moment, or email us at
+          <a href="mailto:leonorechamberorchestra@gmail.com">leonorechamberorchestra@gmail.com</a>.
+        </p>
+      </form>
+
+      <!-- Shown in place of the form after an RSVP has been saved. Change the date and place for each concert. -->
+      <div class="form-thanks" role="status" tabindex="-1" hidden>
+        <h2>Your RSVP is received.</h2>
+        <p>Thank you! Join us January 24 at 4:30 PM in Kane Hall, Room 130.</p>
+      </div>
+
+      <!-- WAYS TO CONTRIBUTE -->
+      <div class="button-row">
+        <a class="button" href="donate.html">Donate online</a>
+        <a class="button" href="https://venmo.com/code?user_id=4704426870703418024&amp;created=1793167165.785547&amp;printed=1">Pay with Venmo</a>
+      </div>
+      <div class="venmo">
+        <img src="images/venmo-qr.png" width="156" height="156" alt="Scan to pay Leonore Chamber Orchestra on Venmo, @leonorechamberorchestra">
+        <div>
+          <p>Scan to pay with Venmo</p>
+          <p>@leonorechamberorchestra</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- BOTTOM OF THE PAGE: the same on every page -->
+  <footer class="site-footer">
+    <h2>Leonore Chamber Orchestra</h2>
+    <p><a href="mailto:leonorechamberorchestra@gmail.com">leonorechamberorchestra@gmail.com</a></p>
+    <a class="icon-link" href="https://www.instagram.com/leonorechamberorchestra/" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>
+    </a>
+  </footer>
+
+  <script src="site.js"></script>
+  <script src="forms.js"></script>
+</body>
+</html>
