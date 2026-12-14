@@ -1,0 +1,16 @@
+# Only the website's own files are published. Everything else in this folder
+# stays on this computer: the data from the Squarespace account (names, emails,
+# messages), the backup of the old site, the tools, and the working notes.
+#
+# The first line below ignores everything; the lines that start with "!" then
+# list what IS published. A new kind of file must be added here to be published.
+/*
+!/.gitignore
+!/.nojekyll
+!/*.html
+!/*.css
+!/*.js
+!/images/
+!/google-sheet/
+
+.DS_Store
