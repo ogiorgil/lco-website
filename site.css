@@ -1,6 +1,20 @@
 /*
   Leonore Chamber Orchestra: the one stylesheet shared by every page.
-  Colors, fonts and spacing are set once at the top and reused below.
+
+  HOW THE LAYOUT WORKS
+  The parts of a page sit on an invisible grid, the same one the old site used:
+  24 columns on a computer and 8 on a phone, with a small gap between them.
+  A line such as
+
+      grid-area: 2 / 3 / 6 / 13;
+
+  places one part. Read it as: starts at row 2 and column 3, ends where row 6 and
+  column 13 begin. Column 1 and the last column are the empty edges of the page,
+  so the first column that holds anything is column 2.
+
+  The rows of the grid and the large text grow with the width of the window, so a
+  page keeps its proportions on a small laptop and on a large screen alike.
+  The rules for phones are at the end of this file.
 */
 
 :root {
@@ -10,7 +24,13 @@
   --white: #FFFFFF;
   --serif: "Libre Baskerville", Georgia, serif;      /* headings and the orchestra's name */
   --sans: Almarai, Helvetica, Arial, sans-serif;     /* everything else */
+
   --edge: 4vw;                                       /* empty space at the left and right of the page */
+  --gap: 11px;                                       /* space between two rows or two columns of the grid */
+  --row: calc(min(92vw, 2000px) * 0.0215);           /* height of one empty row of the grid */
+  --unit: calc(min(100vw, 2000px) * 0.012);          /* large text grows by this much with the window */
+  --small: min(14.4px, calc(16px - 0.1 * var(--unit)));   /* the size of small text */
+  --header: calc(4vw + 1.2 * (16px + 0.5 * var(--unit)));   /* height of the white bar at the top */
 }
 
 * { box-sizing: border-box; }
@@ -20,7 +40,11 @@ body {
   margin: 0;
   background: var(--grey);
   color: var(--black);
-  font: 16px/24px var(--sans);
+  font: 16px/1.5 var(--sans);
+  overflow-wrap: break-word;               /* a word too long for its place continues on the next line */
+  /* Draws letters a little thinner on Apple computers, as the old site does. */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 a { color: inherit; }
@@ -32,9 +56,10 @@ h1, h2, h3 {
   font-weight: 400;
   letter-spacing: -0.02em;
 }
-h1, .large-heading { font-size: 68px; line-height: 72px; }
-h2 { font-size: 47px; line-height: 52px; }
-h3 { font-size: 26px; line-height: 29px; }
+h1, .large-heading { font-size: calc(16px + 3 * var(--unit)); line-height: 1.056; }
+h2, .medium-heading { font-size: calc(16px + 1.8 * var(--unit)); line-height: 1.1136; }
+h3 { font-size: calc(16px + 0.6 * var(--unit)); line-height: 1.1136; }
+.small-heading { font-size: calc(16px + 1.2 * var(--unit)); line-height: 1.1424; }
 
 
 /* ---------- Top of every page: orchestra name and menu ---------- */
@@ -43,69 +68,97 @@ h3 { font-size: 26px; line-height: 29px; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 87px;
-  padding: 0 var(--edge);
+  padding: 2vw var(--edge);
   background: var(--white);
 }
 .site-title {
-  font: 24.6px/30px var(--serif);
+  flex: none;                              /* the name always stays on one line */
+  font: calc(16px + 0.5 * var(--unit))/1.2 var(--serif);
   letter-spacing: -0.02em;
   text-decoration: none;
 }
-.site-menu {
-  display: flex;
-  align-items: center;
-  gap: 29px;
-}
+.site-menu { line-height: 1.7; }
 .site-menu a { text-decoration: none; }
 .site-menu a[aria-current="page"] { text-decoration: underline; text-underline-offset: 5px; }
 .icon-link { display: inline-flex; }
 .icon-link svg { width: 24px; height: 24px; }
 .site-menu .icon-link svg { width: 20px; height: 20px; }
-.menu-button { display: none; }          /* only shown on phones, see the end of this file */
+.menu-button { display: none; }          /* only shown in narrow windows, see the end of this file */
 
-
-/* ---------- Page sections ---------- */
-
-.section { padding: 95px var(--edge) 176px; }
-.section-blue { background: var(--blue); }
-
-.two-columns {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: 11px;
+/* The menu in a window at least 800 pixels wide: the links stand in a row at the right.
+   Where the window is too narrow for one row they continue on a second row, as on the
+   old site, and the Instagram sign stays at the far right, halfway up. */
+@media (min-width: 800px) {
+  .site-menu {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    column-gap: 2vw;
+    padding: 0 calc(20px + 2vw) 0 2vw;
+  }
+  .site-menu .icon-link { position: absolute; right: 0; top: calc(50% - 10px); }
 }
-.narrow-text { max-width: 434px; }
-.narrow-text h1, .narrow-text h2 { margin-bottom: 32px; }
+/* From 800 to 824 pixels the menu has two rows, which makes the white bar taller. */
+@media (min-width: 800px) and (max-width: 824px) {
+  :root { --header: calc(4vw + 54.4px); }
+}
+
+
+/* ---------- The layout grid ---------- */
+
+/* A part of a page that lays its contents out on the grid. Each such part says how
+   many rows it has with "--rows", and each thing inside it says where it sits. */
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns:
+    minmax(calc(var(--edge) - var(--gap)), 1fr)
+    repeat(24, minmax(0, 72.8px))
+    minmax(calc(var(--edge) - var(--gap)), 1fr);
+  grid-template-rows: repeat(var(--rows), minmax(var(--row), auto));
+  gap: var(--gap);
+}
+/* Each thing starts at the top of its area unless a rule below says otherwise. */
+.grid > * { min-width: 0; align-self: start; }
+
+/* Empty space above and below a part of a page. On a very tall window a part is at
+   least a third or two thirds of the window high, with its contents in the middle. */
+.space-small { padding: 3.3vmax 0; min-height: 33vh; align-content: center; }
+.space-medium { padding: 6.6vmax 0; min-height: 66vh; align-content: center; }
+main > .space-small:first-child { min-height: calc(33vh - var(--header)); }
+main > .space-medium:first-child { min-height: calc(66vh - var(--header)); }
+
+/* A picture that fills the whole area it is given on the grid. */
+.fill { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+main section { background: var(--white); }
+main .section-blue { background: var(--blue); }
+
+/* Text that belongs together: a heading with its paragraphs. */
+.text h1, .text h2 { margin-bottom: 32px; }
+.text p:last-child { margin-bottom: 0; }
 
 
 /* ---------- Home page: large photo with the headline on top of it ---------- */
 
-.hero { padding: 0 var(--edge) 58px; background: var(--white); }
-.hero-photo { position: relative; }
-.hero img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1325 / 713;
-  object-fit: cover;
-}
-.hero h1 {
-  position: absolute;
-  left: 8%;
-  right: 8%;
-  bottom: 16.3%;
+.hero { padding: 0 var(--edge) var(--edge); }
+.hero-photo { --rows: 17; --row: calc(min(84vw, 2000px) * 0.0215); }
+.hero-photo h1 {
+  grid-area: 13 / 3 / 18 / 25;
+  position: relative;
   color: var(--white);
-  font-size: 47px;
-  line-height: 52px;
+  font-size: calc(16px + 1.8 * var(--unit));
+  line-height: 1.1136;
   text-align: center;
 }
 
 
 /* ---------- Home page: upcoming concerts ---------- */
 
-.concerts { padding-bottom: 95px; text-align: center; }
-.concerts h2 { line-height: 71px; margin-bottom: 39px; }
+.concerts { padding: 6.6vmax var(--edge); text-align: center; }
+.concerts h2 { margin-bottom: 40px; line-height: 1.5; }
 .concert-list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -114,65 +167,279 @@ h3 { font-size: 26px; line-height: 29px; }
   padding: 0;
   list-style: none;
 }
-.concert img { display: block; width: 75%; height: auto; margin: 0 auto 26px; }
-.concert h3 { margin-bottom: 17px; }
-.concert p:last-child { margin-bottom: 0; }
-.concert .button { margin-top: 2px; }
+.concert img { display: block; width: 75%; height: auto; margin: 0 auto 6%; }
+.concert h3, .concert p { width: 75%; margin-left: auto; margin-right: auto; }
+.concert h3 { margin-bottom: 4%; }
+.concert p:last-of-type { margin-bottom: 0; }
+.concert .button { margin-top: 4%; }
 
 
-/* ---------- A photo on the left with text on the right ---------- */
+/* ---------- Home page: a photo on the left with text on the right ---------- */
 
-.photo-and-text {
+.about-teaser { --rows: 22; }
+.about-teaser img { grid-area: 2 / 2 / 22 / 14; }
+.about-teaser h2 { grid-area: 5 / 16 / 14 / 25; align-self: center; }
+.about-teaser p { grid-area: 15 / 16 / 17 / 25; margin: 0; }
+.about-teaser .button { grid-area: 19 / 16 / 21 / 21; }
+
+
+/* ---------- Home page: the contact form ---------- */
+
+.home-contact { --rows: 17; }
+.home-contact .text { grid-area: 4 / 2 / 9 / 10; }
+.home-contact .form-part { grid-area: 4 / 14 / 16 / 26; }
+
+
+/* ---------- RSVP pages ---------- */
+
+.rsvp { --rows: 18; }
+.rsvp .text { grid-area: 1 / 2 / 12 / 10; }
+.rsvp .form-part { grid-area: 1 / 14 / 10 / 26; }
+/* The two buttons and the Venmo code sit one row lower than on the old site, where
+   the first button overlapped the form's own button. */
+.rsvp .donate-button { grid-area: 10 / 14 / 12 / 20; align-self: center; justify-self: start; }
+/* "Pay with Venmo" starts three columns after "Donate online". In a narrow window three
+   columns are less than the first button's width (160px), and on the old site the second
+   button then covered the first. The margin moves it right by what is missing, plus a gap. */
+.rsvp .venmo-button {
+  grid-area: 10 / 17 / 12 / 26;
+  align-self: center;
+  justify-self: start;
+  margin-left: max(0px, 160px + var(--gap) - 3 * (min(92vw, 2000px) - 23 * var(--gap)) / 24 - 3 * var(--gap));
+}
+.rsvp .qr { grid-area: 12 / 14 / 17 / 17; object-fit: contain; }
+.rsvp .venmo-text { grid-area: 12 / 17 / 14 / 26; }
+
+
+/* ---------- About page: text with a photo, the video, the slideshow ---------- */
+
+.about-intro { --rows: 17; }
+.about-intro img { grid-area: 1 / 17 / 17 / 25; }
+.about-intro h1 { grid-area: 2 / 3 / 6 / 13; font-size: calc(16px + 1.8 * var(--unit)); line-height: 1.1136; }
+.about-intro .text { grid-area: 6 / 3 / 18 / 12; }
+
+.about-video { --rows: 11; }
+.about-video .text { grid-area: 1 / 2 / 9 / 10; }
+.about-video iframe { grid-area: 1 / 13 / 12 / 26; align-self: start; width: 100%; height: auto; aspect-ratio: 200 / 113; border: 0; }
+
+/* The photos sit side by side in one long row, and only one fits on screen at a time. */
+.slideshow { position: relative; }
+.slides {
+  display: flex;
+  height: 75vh;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.slides::-webkit-scrollbar { display: none; }
+.slides img { flex: none; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; }
+.slide-arrow {
+  position: absolute;
+  top: 50%;
+  width: 27px;
+  height: 32px;
+  margin-top: -16px;
+  padding: 0;
+  border: 0;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+}
+.slide-arrow.previous { left: 20px; }
+.slide-arrow.next { right: 20px; }
+.slide-arrow svg { display: block; width: 9px; height: 16px; margin: auto; fill: none; stroke: var(--black); }
+
+
+/* ---------- Contact page ---------- */
+
+.contact-page { --rows: 13; }
+.contact-page .text { grid-area: 1 / 2 / 6 / 10; }
+.contact-page img { grid-area: 6 / 2 / 13 / 10; }
+/* An invisible stand-in with the same place as the photo. In a narrow window the form
+   needs more room than its rows give it. The stand-in keeps the photo's rows at their
+   normal height, so the extra room goes below the photo, as on the old site. */
+.contact-page::before { content: ""; grid-area: 6 / 2 / 13 / 10; }
+.contact-page .form-part { grid-area: 1 / 14 / 14 / 26; }
+
+.follow-us { --rows: 13; }
+.follow-us h2 { grid-area: 1 / 2 / 3 / 20; }
+.follow-us .button { grid-area: 1 / 21 / 3 / 26; }
+.instagram-posts {
+  grid-area: 5 / 2 / 14 / 26;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: 11px;
-  padding: 40px var(--edge) 39px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  align-self: start;
+  margin: 0 0 20px;                           /* the old site keeps this much room below the pictures */
+  padding: 0;
+  list-style: none;
+}
+.instagram-posts a { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 1; }
+.instagram-posts img { width: auto; height: auto; max-width: 100%; max-height: 100%; }
+/* The video's picture is cut to fill its tile from top to bottom, as picture grids usually do. */
+.instagram-posts .reel img { width: 86.2%; height: 100%; object-fit: cover; }
+/* The white triangle on the video. */
+.instagram-posts .reel::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: -16px 0 0 -11px;
+  border-style: solid;
+  border-width: 16px 0 16px 28px;
+  border-color: transparent transparent transparent var(--white);
+}
+
+
+/* ---------- Auditions page ---------- */
+
+.auditions-top { --rows: 18; }
+.auditions-top img { grid-area: 2 / 1 / 18 / 27; object-position: 48.4% 68.8%; border-radius: 20px; }
+
+/* The very large heading that moves sideways without end. Its words are written four
+   times in the page; the row slides left by half its length and then starts again,
+   which looks like one endless line. */
+.scrolling-heading {
+  grid-area: 1 / 1 / 2 / 27;
+  align-self: center;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: calc(16px + 7 * var(--unit));
+  line-height: 1.4;
+}
+.scrolling-row { display: inline-block; animation: scroll-left 91s linear infinite; }
+.scrolling-row span { margin-right: 0.4em; }
+@keyframes scroll-left { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .scrolling-row { animation: none; } }
+
+.auditions-form-part { --rows: 17; }
+.auditions-form-part h2 { grid-area: 1 / 2 / 4 / 10; }
+.auditions-form-part .text { grid-area: 3 / 2 / 15 / 10; }
+.auditions-form-part .form-part { grid-area: 1 / 14 / 15 / 26; }
+.small-text { font-size: var(--small); }
+
+
+/* ---------- Donate page ---------- */
+
+.donate { --rows: 19; }
+main .donate { overflow: hidden; background: var(--black); }
+/* The photo behind the donation box. As on the old site it starts behind the white bar at
+   the top of the page, and it is darkened a little (the two "rgba" values) so that the
+   white heading can be read. */
+.donate::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--header)) 0 0;
+  background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url("images/donate-woodwinds.jpg") center / cover;
+}
+.donate > * { position: relative; }
+.donate h1 { grid-area: 1 / 7 / 7 / 21; align-self: end; color: var(--white); text-align: center; }
+.donation-box {
+  grid-area: 8 / 9 / 20 / 19;
+  align-self: center;
+  padding: 12%;
+  border-radius: 8px;
   background: var(--white);
+  font-size: var(--small);
 }
-.photo-and-text img {
-  grid-column: 1;
-  grid-row: 1;
+.choice { display: flex; align-items: center; gap: 11px; margin-bottom: 16px; padding-right: 4px; cursor: pointer; }
+.choice:first-child { margin-top: 8px; }
+.choice input {
+  flex: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--black);
+  border-radius: 5px;
+  background: transparent;
+  cursor: pointer;
+}
+.choice input[type="radio"]:checked { border-width: 6px; background: var(--white); }
+.choice input[type="checkbox"]:checked {
+  background: var(--black) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.5 3.5L15 6.5' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E") center / 100%;
+}
+.custom-amount { margin-top: 20px; }
+.custom-amount label { display: block; margin-bottom: 4px; font-size: 16px; line-height: 24px; }
+.custom-amount .note { font-size: var(--small); opacity: 0.7; }
+.donation-box select {
+  display: block;
+  appearance: none;
   width: 100%;
-  height: auto;
-  aspect-ratio: 657 / 796;
-  object-fit: cover;
+  height: 42px;
+  margin-top: 20px;
+  padding: 8px 37px 8px 15px;
+  border: 1px solid var(--black);
+  border-radius: 24px;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 11'%3E%3Cpath d='M1 1.5l7.5 8 7.5-8' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") right 16px center / 17px 11px no-repeat;
+  color: var(--black);
+  font: 16px/24px var(--sans);
+  cursor: pointer;
 }
-.photo-and-text div { grid-column: 2; padding: 118px 8.5% 0 17%; }
-.photo-and-text h2 { margin-bottom: 51px; }
-.photo-and-text .button { margin-top: 74px; }
+/* The line about covering the fees. As on the old site there is a little more room below
+   it while its words fit on one line than when they need two. */
+.cover-fees { display: grid; grid-template-columns: 20px 1fr; align-content: start; min-height: calc(1.5em + 2.6px); margin: 28px 0 24px; }
+.donation-line { display: flex; justify-content: space-between; margin: 0; font-size: 16px; line-height: 17px; }
+.total-line { font-weight: 700; }
+.donation-box .button { margin-top: 20px; }
+.donation-note { margin: 20px 0 0; padding: 12px 16px; border-radius: 12px; background: var(--grey); outline: none; }
 
 
-/* ---------- The contact form's part of a page ---------- */
+/* ---------- Musicians page ---------- */
 
-.contact { padding-top: 118px; padding-bottom: 131px; }
+.musicians-top { --rows: 10; }
+.musicians-top img { grid-area: 2 / 2 / 10 / 12; object-position: 10% 9.6%; border-radius: 15px; }
+.musicians-top h1 { grid-area: 3 / 14 / 9 / 24; }
+
+.musician-group { padding: 6.6vmax var(--edge); text-align: center; }
+.musician-group h2 { margin-bottom: 70px; line-height: 1.5; }
+.musician-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);      /* four musicians in a row */
+  gap: 100px;
+  align-items: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.conductors .musician-list { grid-template-columns: repeat(3, 1fr); }
+/* In a window narrower than 1100 pixels there are three musicians in a row. */
+@media (max-width: 1099px) { .musician-list { grid-template-columns: repeat(3, 1fr); } }
+/* The extra 1px keeps each name exactly where the old site had it. */
+.musician-list img { display: block; width: 75%; height: auto; margin: 0 auto calc(8% + 1px); border-radius: 50%; }
+.musician-list h3, .musician-list p { width: 75%; margin-left: auto; margin-right: auto; }
+.musician-list h3 { font-size: calc(16px + 0.2 * var(--unit)); }
+.musician-list p { margin-top: 4%; margin-bottom: 0; font-size: var(--small); }
 
 
 /* ---------- Buttons ---------- */
 
 .button {
   display: inline-block;
-  padding: 19px 32px;
+  padding: 1.2em 2em;
   border: 0;
   border-radius: 300px;
   background: var(--black);
   color: var(--blue);
-  font: 16px/17px var(--sans);
+  font: 16px/normal var(--sans);
   text-decoration: none;
   cursor: pointer;
 }
 .button:disabled { opacity: 0.6; cursor: default; }
-.button-small { padding: 17px 28px; font-size: 14px; line-height: 16px; }
-.button-large { min-width: 267px; padding: 25px 32px 26px; color: var(--white); text-align: center; }
-.button-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+.button-small { font-size: var(--small); }
+.button-white-text { color: var(--white); }
+.button-outline { border: 1px solid var(--black); background: transparent; color: var(--black); }
+/* A button that is as large as the area it is given on the grid, with its words in the middle. */
+.button-area { display: flex; align-items: center; justify-content: center; align-self: stretch; padding: 0 32px; }
 
 
 /* ---------- Forms ---------- */
 
-.form-field { margin: 0 0 19px; padding: 0; border: 0; }
-.form-field label, .form-field legend { display: block; padding: 0; margin-bottom: 6px; }
-.form-field .small-label { font-size: 14px; line-height: 21px; margin-bottom: 5px; }
-.form-field .note { font-size: 14px; opacity: 0.7; }
-.form-field .hint { font-size: 14px; opacity: 0.7; margin: 4px 0 13px; }
+.form-field { margin: 0 0 20px; padding: 0; border: 0; }
+.form-field label, .form-field legend { display: block; padding: 0; margin-bottom: 4px; line-height: 24px; }
+.form-field .small-label { padding-top: 4px; margin-bottom: 2px; font-size: var(--small); line-height: 1.5; }
+.form-field .note { margin-left: 4px; font-size: var(--small); line-height: 1.5; opacity: 0.7; }
+.form-field .hint { margin: 0 0 4px; padding: 0.5em 0; font-size: var(--small); opacity: 0.7; }
 .side-by-side { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
 
 input, textarea {
@@ -188,7 +455,7 @@ input, textarea {
 }
 textarea { height: 100px; resize: vertical; }
 input::placeholder { color: var(--black); opacity: 0.5; }
-input:focus-visible, textarea:focus-visible, .button:focus-visible, a:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
+input:focus-visible, textarea:focus-visible, select:focus-visible, .button:focus-visible, a:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
 
 /* A box that only spam robots can see and fill in. People never notice it. */
 .not-for-people { position: absolute; left: -9999px; }
@@ -200,7 +467,7 @@ input:focus-visible, textarea:focus-visible, .button:focus-visible, a:focus-visi
   border-radius: 24px;
   outline: none;
 }
-.form-thanks h2 { margin-bottom: 12px; font-size: 37px; line-height: 42px; }
+.form-thanks h2 { margin-bottom: 12px; font-size: calc(16px + 1.2 * var(--unit)); line-height: 1.1424; }
 .form-thanks p { margin: 0; }
 
 /* Shown under a form when what the visitor sent could not be saved. */
@@ -212,40 +479,23 @@ input:focus-visible, textarea:focus-visible, .button:focus-visible, a:focus-visi
 }
 
 
-/* ---------- Venmo code on RSVP pages ---------- */
-
-.venmo { display: flex; gap: 11px; margin-top: 33px; }
-.venmo img { width: 156px; height: 156px; }
-.venmo p { margin-bottom: 16px; }
-
-
 /* ---------- Bottom of every page ---------- */
 
-.site-footer {
-  display: grid;
-  grid-template-columns: 46.2% 1fr;
-  row-gap: 37px;
-  padding: 79px var(--edge) 162px;
-  background: var(--white);
-}
-.site-footer h2 { font-size: 37px; line-height: 42px; }
-.site-footer p { margin: 0; font-size: 23px; line-height: 34px; }
+.site-footer { --rows: 9; background: var(--white); }
+.site-footer h2 { grid-area: 3 / 2 / 5 / 14; }
+.site-footer p { grid-area: 3 / 13 / 5 / 26; margin: 0; font-size: calc(16px + 0.4 * var(--unit)); }
 .site-footer p a { text-decoration: none; }
-.site-footer .icon-link { grid-column: 2; justify-self: end; }
+.site-footer .icon-link { grid-area: 5 / 22 / 6 / 26; justify-self: end; }
 
 
 /* ---------- Phones and narrow windows ---------- */
 
-@media (max-width: 767px) {
-  :root { --edge: 6vw; }
+/* In a window narrower than 800 pixels the menu is behind a button, as on the old site. */
+@media (max-width: 799px) {
+  :root { --header: calc(10.4vw + 37px); }
 
-  h1, .large-heading { font-size: 46px; line-height: 49px; }
-  h2 { font-size: 34px; line-height: 38px; }
-  h3 { font-size: 22px; line-height: 25px; }
-  .site-footer h2, .form-thanks h2 { font-size: 28px; line-height: 32px; }
-
-  .site-header { height: 77px; }
-  .site-title { font-size: 16px; line-height: 19px; position: relative; z-index: 2; }
+  .site-header { padding: 5.2vw 6vw; }
+  .site-title { font-size: 16px; position: relative; z-index: 2; }
 
   /* The menu button: two lines that turn into a cross while the menu is open. */
   .menu-button {
@@ -279,6 +529,7 @@ input:focus-visible, textarea:focus-visible, .button:focus-visible, a:focus-visi
   .menu-open .site-menu {
     display: flex;
     flex-direction: column;
+    align-items: center;
     justify-content: center;
     gap: 22px;
     position: fixed;
@@ -290,36 +541,95 @@ input:focus-visible, textarea:focus-visible, .button:focus-visible, a:focus-visi
   }
   .menu-open .site-menu .icon-link { position: absolute; bottom: 40px; }
   .menu-open .site-menu .icon-link svg { width: 24px; height: 24px; }
+}
 
-  .section { padding: 56px var(--edge) 139px; }
-  .two-columns { grid-template-columns: 1fr; row-gap: 37px; }
-  .narrow-text { max-width: none; }
-  .narrow-text p:last-child { margin-bottom: 0; }
+/* In a window narrower than 768 pixels the pages themselves change to the phone layout. */
+@media (max-width: 767px) {
+  :root {
+    --edge: 6vw;
+    --row: 24px;                                       /* on a phone the rows of the grid do not grow */
+    --unit: calc(min(100vh, 900px) * 0.012);           /* and large text follows the height of the screen */
+    --small: calc(16px - 0.1 * var(--unit));
+  }
 
-  .hero { padding: 0 4vw 15px; }
-  .hero img { aspect-ratio: 359 / 453; }
-  .hero h1 { left: 0; right: 0; top: 27px; bottom: auto; font-size: 34px; line-height: 38px; }
+  /* The grid has 8 columns on a phone. */
+  .grid {
+    grid-template-columns:
+      minmax(calc(var(--edge) - var(--gap)), 1fr)
+      repeat(8, minmax(0, 240px))
+      minmax(calc(var(--edge) - var(--gap)), 1fr);
+  }
 
-  .concerts { padding: 56px 4vw 55px; }
-  .concerts h2 { line-height: 51px; margin-bottom: 40px; }
+  .hero { padding: 0 4vw 4vw; }
+  .hero-photo { --rows: 11; --row: 24px; }
+  .hero-photo h1 { grid-area: 1 / 1 / 5 / 11; }
+
+  .concerts { padding: 6.6vmax 4vw; }
   .concert-list { grid-template-columns: 1fr; }
-  .concert img { margin-bottom: 21px; }
-  .concert h3 { margin-bottom: 14px; }
 
-  .photo-and-text { grid-template-columns: 1fr; padding: 70px var(--edge) 35px; }
-  .photo-and-text div { grid-column: 1; padding: 0; }
-  .photo-and-text img { grid-row: 2; margin-top: 46px; aspect-ratio: 343 / 479; }
-  .photo-and-text h2 { margin-bottom: 11px; }
-  .photo-and-text .button { display: block; margin-top: 44px; padding: 21px 32px; }
+  .about-teaser { --rows: 27; }
+  .about-teaser img { grid-area: 13 / 2 / 27 / 10; }
+  .about-teaser h2 { grid-area: 3 / 2 / 6 / 10; align-self: start; }
+  .about-teaser p { grid-area: 6 / 2 / 10 / 10; }
+  .about-teaser .button { grid-area: 10 / 2 / 12 / 10; }
 
-  .contact { padding-top: 70px; padding-bottom: 67px; row-gap: 22px; }
+  .home-contact { --rows: 21; }
+  .home-contact .text { grid-area: 3 / 2 / 8 / 10; }
+  .home-contact .form-part { grid-area: 8 / 2 / 21 / 10; }
 
-  .button-row { flex-direction: column; align-items: flex-start; gap: 15px; margin-top: 31px; }
+  .rsvp { --rows: 41; }
+  .rsvp .text { grid-area: 1 / 2 / 14 / 10; }
+  /* The form may reach down into the small gap above the Donate button, as on the old
+     site. If a message makes the form longer, the buttons move down instead of being covered. */
+  .rsvp .form-part { grid-area: 14 / 2 / 26 / 10; margin-bottom: calc(-1 * var(--gap)); }
+  .rsvp .donate-button { grid-area: 26 / 2 / 28 / 10; }
+  .rsvp .venmo-button { grid-area: 28 / 2 / 30 / 10; margin-left: 0; }
+  .rsvp .qr { grid-area: 31 / 2 / 37 / 10; }
+  .rsvp .venmo-text { grid-area: 37 / 2 / 40 / 10; }
 
-  .venmo { flex-direction: column; align-items: flex-start; margin-top: 48px; }
-  .venmo img { width: 199px; height: 199px; align-self: center; }
+  .about-intro { --rows: 30; }
+  .about-intro img { grid-area: 1 / 2 / 12 / 8; }
+  .about-intro h1 { grid-area: 13 / 2 / 17 / 10; }
+  .about-intro .text { grid-area: 17 / 2 / 31 / 9; }
+  .about-video { --rows: 19; }
+  .about-video .text { grid-area: 3 / 2 / 11 / 10; }
+  .about-video iframe { grid-area: 11 / 2 / 18 / 10; }
 
-  .site-footer { grid-template-columns: 1fr; row-gap: 11px; padding: 71px var(--edge) 157px; }
-  .site-footer p { font-size: 20px; line-height: 30px; }
-  .site-footer .icon-link { grid-column: 1; margin-top: 47px; }
+  .contact-page { --rows: 27; }
+  .contact-page .text { grid-area: 1 / 2 / 6 / 10; }
+  .contact-page img { grid-area: 6 / 2 / 12 / 10; }
+  .contact-page .form-part { grid-area: 13 / 2 / 28 / 10; }
+  .follow-us { --rows: 16; }
+  .follow-us h2 { grid-area: 1 / 2 / 3 / 10; }
+  .follow-us .button { grid-area: 2 / 4 / 5 / 8; align-self: center; justify-self: center; padding: 1.2em 2em; }
+  .instagram-posts { grid-area: 5 / 2 / 17 / 10; grid-template-columns: 1fr 1fr; }
+
+  .auditions-top { --rows: 13; }
+  .auditions-top img { grid-area: 5 / 1 / 14 / 11; }
+  .scrolling-heading { grid-area: 1 / 1 / 5 / 11; }
+  .scrolling-row { animation-duration: 58s; }
+  .auditions-form-part { --rows: 32; }
+  .auditions-form-part h2 { grid-area: 1 / 2 / 3 / 10; }
+  .auditions-form-part .text { grid-area: 3 / 2 / 17 / 10; }
+  .auditions-form-part .form-part { grid-area: 19 / 2 / 33 / 10; }
+
+  .donate { --rows: 20; }
+  .donate h1 { grid-area: 1 / 2 / 8 / 10; align-self: start; }
+  .donation-box { grid-area: 8 / 2 / 21 / 10; }
+
+  .musicians-top { --rows: 12; }
+  .musicians-top img { grid-area: 1 / 2 / 8 / 10; }
+  .musicians-top h1 { grid-area: 9 / 2 / 13 / 10; }
+  .musician-group { padding: 6.6vmax 4vw; }
+  .musician-list, .conductors .musician-list { grid-template-columns: 1fr; }
+
+  .site-footer { --rows: 12; }
+  .site-footer h2 { grid-area: 3 / 2 / 5 / 10; align-self: center; }
+  .site-footer p { grid-area: 5 / 2 / 7 / 10; }
+  .site-footer .icon-link { grid-area: 7 / 2 / 9 / 10; align-self: center; }
+}
+
+/* From 576 to 767 pixels there is room for two concerts or two musicians in a row. */
+@media (min-width: 576px) and (max-width: 767px) {
+  .concert-list, .musician-list, .conductors .musician-list { grid-template-columns: 1fr 1fr; }
 }

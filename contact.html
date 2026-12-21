@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Leonore Chamber Orchestra</title>
+  <meta name="description" content="Write to the Leonore Chamber Orchestra for booking, hiring, or general inquiries.">
+  <!-- TRIAL ONLY: asks search engines not to list this page. Remove this line when the site goes live. -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&family=Libre+Baskerville&display=swap">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+  <!-- TOP OF THE PAGE: the same on every page -->
+  <header class="site-header">
+    <a class="site-title" href="index.html">Leonore Chamber Orchestra</a>
+    <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    <nav class="site-menu">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="donate.html">Donate</a>
+      <a href="musicians.html">Musicians</a>
+      <a href="auditions.html">Auditions</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+      <a class="icon-link" href="https://www.instagram.com/leonorechamberorchestra/" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- CONTACT FORM -->
+    <section class="grid space-medium section-blue contact-page">
+      <div class="text">
+        <h1>Contact us!</h1>
+        <p>Please use this form for booking, hiring, or general inquiries.&nbsp; See our audition page for more detailed information about joining the orchestra.</p>
+      </div>
+      <img class="fill" src="images/contact-violinist.jpg" width="868" height="530" alt="A violinist reading from the music stand, in black and white">
+
+      <div class="form-part">
+        <!-- Messages go to the Google Sheet named after "contact" at the top of forms.js. -->
+        <form class="contact-form" data-sheet="contact">
+
+          <fieldset class="form-field">
+            <legend>Name</legend>
+            <div class="side-by-side">
+              <div>
+                <label class="small-label" for="first-name">First Name <span class="note">(required)</span></label>
+                <input id="first-name" name="firstName" type="text" autocomplete="given-name" required>
+              </div>
+              <div>
+                <label class="small-label" for="last-name">Last Name <span class="note">(required)</span></label>
+                <input id="last-name" name="lastName" type="text" autocomplete="family-name" required>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-field">
+            <label for="email">Email <span class="note">(required)</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+
+          <div class="form-field">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel">
+          </div>
+
+          <div class="form-field">
+            <label for="message">Anything else you would like us to know?</label>
+            <textarea id="message" name="message" maxlength="5000"></textarea>
+          </div>
+
+          <p class="not-for-people" aria-hidden="true">
+            <label>Leave this box empty <input name="extra" type="text" tabindex="-1" autocomplete="off"></label>
+          </p>
+
+          <button class="button" type="submit">Submit</button>
+
+          <p class="form-problem" role="alert" hidden>
+            Sorry, your message could not be sent. Please try again in a moment, or email us at
+            <a href="mailto:leonorechamberorchestra@gmail.com">leonorechamberorchestra@gmail.com</a>.
+          </p>
+        </form>
+
+        <!-- Shown in place of the form after a message has been saved. -->
+        <div class="form-thanks" role="status" tabindex="-1" hidden>
+          <h2>Thank you!</h2>
+          <p>Your message has been sent. We will get back to you by email.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTAGRAM
+         Four posts, each a small picture that leads to the post on Instagram. To show a
+         different post, change the address after href= and the picture after src=. -->
+    <section class="grid space-medium section-blue follow-us">
+      <h2 class="small-heading">Follow us on social media</h2>
+      <a class="button button-outline button-area" href="https://www.instagram.com/leonorechamberorchestra/">Instagram</a>
+      <ul class="instagram-posts">
+        <li><a class="reel" href="https://www.instagram.com/reel/DZeP6lLBEdr/"><img src="images/instagram-1.jpg" width="640" height="360" loading="lazy" alt="Video of the orchestra playing on stage"></a></li>
+        <li><a href="https://www.instagram.com/p/DXgO5lxAWeG/"><img src="images/instagram-2.jpg" width="800" height="1067" loading="lazy" alt="Poster for the May 22, 2026 concert: Wagner’s Prelude and Liebestod and Tchaikovsky’s Symphony No. 5"></a></li>
+        <li><a href="https://www.instagram.com/p/DXgMPCfld9Y/"><img src="images/instagram-3.jpg" width="800" height="800" loading="lazy" alt="The orchestra’s logo, announcing the 2026-2027 season"></a></li>
+        <li><a href="https://www.instagram.com/p/DRolQYlEcMG/"><img src="images/instagram-4.jpg" width="800" height="533" loading="lazy" alt="Two soloists holding flowers after their performance"></a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM OF THE PAGE: the same on every page -->
+  <footer class="site-footer grid">
+    <h2 class="small-heading">Leonore Chamber Orchestra</h2>
+    <p><a href="mailto:leonorechamberorchestra@gmail.com">leonorechamberorchestra@gmail.com</a></p>
+    <a class="icon-link" href="https://www.instagram.com/leonorechamberorchestra/" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>
+    </a>
+  </footer>
+
+  <script src="site.js"></script>
+  <script src="forms.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Donate — Leonore Chamber Orchestra</title>
+  <meta name="description" content="Support the Leonore Chamber Orchestra and the next generation of orchestral musicians.">
+  <!-- TRIAL ONLY: asks search engines not to list this page. Remove this line when the site goes live. -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&family=Libre+Baskerville&display=swap">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+  <!-- TOP OF THE PAGE: the same on every page -->
+  <header class="site-header">
+    <a class="site-title" href="index.html">Leonore Chamber Orchestra</a>
+    <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    <nav class="site-menu">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="donate.html" aria-current="page">Donate</a>
+      <a href="musicians.html">Musicians</a>
+      <a href="auditions.html">Auditions</a>
+      <a href="contact.html">Contact</a>
+      <a class="icon-link" href="https://www.instagram.com/leonorechamberorchestra/" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- DONATION BOX
+         Each line that starts with <label class="choice"> is one amount: the number after
+         value= is the amount in dollars, followed by the text shown next to it. -->
+    <section class="grid space-medium donate">
+      <h1>Support the next generation of orchestral musicians</h1>
+
+      <form class="donation-box">
+        <label class="choice"><input type="radio" name="amount" value="25" checked><span>$25.00<br>Support accessible concerts for our community.</span></label>
+        <label class="choice"><input type="radio" name="amount" value="50"><span>$50.00<br>Support accessible concerts for our community.</span></label>
+        <label class="choice"><input type="radio" name="amount" value="100"><span>$100.00<br>Provide rehearsal refreshments for more than 60 musicians.</span></label>
+        <label class="choice"><input type="radio" name="amount" value="250"><span>$250.00<br>Support video recording of our concerts.</span></label>
+        <label class="choice"><input type="radio" name="amount" value="400"><span>$400.00<br>Cover sheet music and licensing costs for one concert.</span></label>
+        <label class="choice"><input type="radio" name="amount" value="900"><span>$900.00<br>Cover venue rental and staffing for one concert.</span></label>
+        <label class="choice"><input type="radio" name="amount" value="1800"><span>$1,800.00<br>Sponsor a full concert cycle, including a concert named in your honor.</span></label>
+        <label class="choice"><input type="radio" name="amount" value="custom"><span>Custom Amount</span></label>
+
+        <div class="custom-amount" hidden>
+          <label for="custom-amount">Please enter an amount <span class="note">(required)</span></label>
+          <input id="custom-amount" name="customAmount" type="number" min="1" step="0.01" inputmode="decimal" placeholder="Custom Amount">
+        </div>
+
+        <select name="frequency" aria-label="Donation Frequency">
+          <option value="once">One-Time Donation</option>
+          <option value="month">Monthly Donation</option>
+          <option value="quarter" selected>Quarterly Donation</option>
+          <option value="year">Annual Donation</option>
+        </select>
+
+        <label class="choice cover-fees"><input type="checkbox" name="coverFees" checked><span>Support us by covering the fees we have to pay</span></label>
+
+        <!-- The amounts in the next two lines are filled in by donate.js. -->
+        <p class="donation-line fee-line"><span>3% Cover the Fee</span><span class="fee">$0.75</span></p>
+        <p class="donation-line total-line"><span class="total-label">Total per quarter</span><span class="total">$25.75</span></p>
+
+        <button class="button button-white-text" type="submit">Donate</button>
+
+        <!-- TRIAL ONLY: shown when Donate is pressed, because no payment page is connected yet.
+             Remove this note once the Donate button leads to a real payment page (see donate.js). -->
+        <p class="donation-note" role="status" tabindex="-1" hidden>
+          Online payment is not connected on this trial site yet. For now, please give through
+          <a href="https://venmo.com/code?user_id=4704426870703418024&amp;created=1793167165.785547&amp;printed=1">Venmo</a>
+          or write to <a href="mailto:leonorechamberorchestra@gmail.com">leonorechamberorchestra@gmail.com</a>.
+        </p>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM OF THE PAGE: the same on every page -->
+  <footer class="site-footer grid">
+    <h2 class="small-heading">Leonore Chamber Orchestra</h2>
+    <p><a href="mailto:leonorechamberorchestra@gmail.com">leonorechamberorchestra@gmail.com</a></p>
+    <a class="icon-link" href="https://www.instagram.com/leonorechamberorchestra/" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>
+    </a>
+  </footer>
+
+  <script src="site.js"></script>
+  <script src="donate.js"></script>
+</body>
+</html>

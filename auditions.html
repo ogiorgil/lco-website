@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auditions — Leonore Chamber Orchestra</title>
+  <meta name="description" content="Audition for the Leonore Chamber Orchestra: repertoire, open positions and the audition form.">
+  <!-- TRIAL ONLY: asks search engines not to list this page. Remove this line when the site goes live. -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&family=Libre+Baskerville&display=swap">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+  <!-- TOP OF THE PAGE: the same on every page -->
+  <header class="site-header">
+    <a class="site-title" href="index.html">Leonore Chamber Orchestra</a>
+    <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    <nav class="site-menu">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="donate.html">Donate</a>
+      <a href="musicians.html">Musicians</a>
+      <a href="auditions.html" aria-current="page">Auditions</a>
+      <a href="contact.html">Contact</a>
+      <a class="icon-link" href="https://www.instagram.com/leonorechamberorchestra/" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- THE LARGE MOVING HEADING AND THE PHOTO
+         The heading moves sideways without end, so its words are written four times in a row.
+         To change the words, change all four copies. -->
+    <section class="grid space-small auditions-top">
+      <h1 class="scrolling-heading" aria-label="Join the orchestra">
+        <span class="scrolling-row" aria-hidden="true"><span>Join the orchestra</span><span>*</span><span>Join the orchestra</span><span>*</span><span>Join the orchestra</span><span>*</span><span>Join the orchestra</span><span>*</span></span>
+      </h1>
+      <img class="fill" src="images/auditions-flutist.jpg" width="1920" height="1280" alt="A flutist of the orchestra laughing during a rehearsal">
+    </section>
+
+    <!-- WHAT TO PREPARE, AND THE AUDITION FORM -->
+    <section class="grid space-small auditions-form-part">
+      <h2 class="small-heading">Join Us</h2>
+      <div class="text small-text">
+        <p>Audition repertoire:</p>
+        <p>Strings: one movement of solo Bach. (either from the solo cello suites, or from the violin sonatas/partitas) <strong>and</strong> two contrasting orchestral excerpts</p>
+        <p>Winds/brass/percussion: three contrasting orchestral excerpts. <strong>Optional:</strong> you may choose to play one of the three excerpts on an auxiliary instrument.</p>
+        <p>We currently have open positions for all strings, oboe, bassoon, horn, trombone, tuba, and percussion.</p>
+        <p>Please make sure your video link is either public or unlisted.</p>
+        <p>You are also welcome to send your audition video to our email, <a href="mailto:leonorechamberorchestra@gmail.com">leonorechamberorchestra@gmail.com</a></p>
+        <p>The audition deadline for the 2026-27 season is <strong>September 30th, 2026.</strong></p>
+        <p>We will get back to you with your results within one week.</p>
+      </div>
+
+      <div class="form-part">
+        <!-- Auditions go to the Google Sheet named after "auditions" at the top of forms.js. -->
+        <form class="audition-form" data-sheet="auditions">
+
+          <fieldset class="form-field">
+            <legend>Name</legend>
+            <div class="side-by-side">
+              <div>
+                <label class="small-label" for="first-name">First Name <span class="note">(required)</span></label>
+                <input id="first-name" name="firstName" type="text" autocomplete="given-name" required>
+              </div>
+              <div>
+                <label class="small-label" for="last-name">Last Name <span class="note">(required)</span></label>
+                <input id="last-name" name="lastName" type="text" autocomplete="family-name" required>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-field">
+            <label for="email">Email <span class="note">(required)</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+
+          <div class="form-field">
+            <label for="video-link">Link to audition video <span class="note">(required)</span></label>
+            <input id="video-link" name="videoLink" type="text" maxlength="500" required>
+          </div>
+
+          <div class="form-field">
+            <label for="notes">Anything else you would like to let us know?</label>
+            <input id="notes" name="notes" type="text" maxlength="2000">
+          </div>
+
+          <p class="not-for-people" aria-hidden="true">
+            <label>Leave this box empty <input name="extra" type="text" tabindex="-1" autocomplete="off"></label>
+          </p>
+
+          <button class="button button-white-text" type="submit">Send</button>
+
+          <p class="form-problem" role="alert" hidden>
+            Sorry, your audition could not be sent. Please try again in a moment, or email your video link to
+            <a href="mailto:leonorechamberorchestra@gmail.com">leonorechamberorchestra@gmail.com</a>.
+          </p>
+        </form>
+
+        <!-- Shown in place of the form after an audition has been saved. -->
+        <div class="form-thanks" role="status" tabindex="-1" hidden>
+          <h2>Thank you!</h2>
+          <p>Your audition has been received. We will get back to you by email.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM OF THE PAGE: the same on every page -->
+  <footer class="site-footer grid">
+    <h2 class="small-heading">Leonore Chamber Orchestra</h2>
+    <p><a href="mailto:leonorechamberorchestra@gmail.com">leonorechamberorchestra@gmail.com</a></p>
+    <a class="icon-link" href="https://www.instagram.com/leonorechamberorchestra/" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>
+    </a>
+  </footer>
+
+  <script src="site.js"></script>
+  <script src="forms.js"></script>
+</body>
+</html>

@@ -36,8 +36,8 @@
 
     <!-- LARGE PHOTO WITH THE HEADLINE ON TOP OF IT -->
     <section class="hero">
-      <div class="hero-photo">
-        <img src="images/home-concert.jpg" width="1600" height="1067" alt="Woodwind players of the orchestra during a concert">
+      <div class="hero-photo grid space-small">
+        <img class="fill" src="images/home-concert.jpg" width="1600" height="1067" alt="Woodwind players of the orchestra during a concert">
         <h1>Shaping the Next Generation of Orchestral Excellence</h1>
       </div>
     </section>
@@ -47,7 +47,7 @@
          To change a concert, change the text inside its block.
          To give a concert an RSVP button, copy the line marked RSVP BUTTON into its block
          and change the page it points to. -->
-    <section class="section section-blue concerts">
+    <section class="section-blue concerts">
       <h2>Upcoming Concerts</h2>
       <ul class="concert-list">
 
@@ -79,23 +79,21 @@
     </section>
 
     <!-- ABOUT THE ORCHESTRA, WITH A PHOTO -->
-    <section class="photo-and-text">
-      <div>
-        <h2 class="large-heading">Bridging the gap between university and professional orchestras</h2>
-        <p>The Leonore Chamber Orchestra aims to program and perform music at the professional level, while also tailoring to the experience and schedules of college students and young freelancers.</p>
-        <a class="button button-large" href="about.html">About us</a>
-      </div>
-      <img src="images/home-violinist.jpg" width="1100" height="1650" loading="lazy" alt="A violinist of the orchestra playing, seen from behind">
+    <section class="grid about-teaser">
+      <img class="fill" src="images/home-violinist.jpg" width="1100" height="1650" loading="lazy" alt="A violinist of the orchestra playing, seen from behind">
+      <h2 class="large-heading">Bridging the gap between university and professional orchestras</h2>
+      <p>The Leonore Chamber Orchestra aims to program and perform music at the professional level, while also tailoring to the experience and schedules of college students and young freelancers.</p>
+      <a class="button button-white-text button-area" href="about.html">About us</a>
     </section>
 
     <!-- CONTACT FORM -->
-    <section class="section section-blue two-columns contact">
-      <div class="narrow-text">
+    <section class="grid section-blue home-contact">
+      <div class="text">
         <h2 class="large-heading">Contact us!</h2>
-        <p>Please use this form for booking, hiring, or general inquiries. See our audition page for more detailed information about joining the orchestra.</p>
+        <p>Please use this form for booking, hiring, or general inquiries.&nbsp; See our audition page for more detailed information about joining the orchestra.</p>
       </div>
 
-      <div>
+      <div class="form-part">
         <!-- Messages go to the Google Sheet named after "contact" at the top of forms.js. -->
         <form class="contact-form" data-sheet="contact">
 
@@ -146,8 +144,8 @@
   </main>
 
   <!-- BOTTOM OF THE PAGE: the same on every page -->
-  <footer class="site-footer">
-    <h2>Leonore Chamber Orchestra</h2>
+  <footer class="site-footer grid">
+    <h2 class="small-heading">Leonore Chamber Orchestra</h2>
     <p><a href="mailto:leonorechamberorchestra@gmail.com">leonorechamberorchestra@gmail.com</a></p>
     <a class="icon-link" href="https://www.instagram.com/leonorechamberorchestra/" aria-label="Instagram">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>

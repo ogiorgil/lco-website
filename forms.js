@@ -8,6 +8,7 @@
 const SHEET_ADDRESSES = {
   rsvp: 'https://script.google.com/macros/s/AKfycbzp9b_Hwb1Rxrdx72rxhvvWmXqt7GkzbrnAgqRjIqmWk0Yy4qc1DJpSCZ0qN71R8NI1/exec',
   contact: 'https://script.google.com/macros/s/AKfycbwS9_kCd3vui1Pchd2FpE0AzlT21G6iEQntnNSM-l9zVTUsV5EQ7CJuWMYy0lPHFHI/exec',
+  auditions: 'NOT SET UP YET',
 };
 
 // How long to wait for Google before telling the visitor to try again.
